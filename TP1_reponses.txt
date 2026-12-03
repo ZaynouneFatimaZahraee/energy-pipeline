@@ -1,0 +1,38 @@
+La bibliothèque seaborn n'est pas installée dans l'environnement du projet, on supprime : import seaborn.
+Chemin absolu
+1.3
+Le graphique montre une relation non linéaire en U entre consommation et température
+Lorsque la température est basse, en raison des chauffages la consommation est elevée
+la consommation diminue quand la température est entre 15 et 20
+Et enfin lorsque la température est elevée , cette fois en raison des clims la consommation augmente à nouveau.
+1.4
+A la 2 eme execution, les valeurs de consommation sont à nouveau /1000
+Les graphes gardent la meme forme mais les valeurs de consommation diminuent, tandis que les temperatures restent inchangees
+Le nombre de jours de fortes demandes devient = 0
+Cela s'explique par le fait que chaque execution de la cellule modifie les données deja transformees.
+
+Question 1
+1. L'importation de seaborn sans declaration
+2. Chemin absolu propre a l'odrinateur de l'auteur
+3. Obligation d'executer les cellules dans un ordre precis
+4. Modification des donnees a chaque reexecution
+5. Absence des fonctionnalites reutilisables
+6. Valeurs ecrites directement dans le code
+7. Non de variables peu clair
+
+Question 2
+Sans le fichier pyptoject.toml on ne saura pas quelles bibliotheques installer
+Le notebook peut donc ne pas fonctionner a cause de dependandes manquantes comme seaborn
+
+Question 3
+On peut constuire des chemins compatibles avec Path avec Windows, Linux et macOS.
+/ combine directement des objets Path sans convertir des chemins en chaines de caracteres
+
+Question 4
+Si une donnée est corrigee apres sa duplication, le notebook risque de garder l ancienne valeur.
+clean_consumption garde la donnée la plus fiable
+donc la methode du notebook est incorrecte
+
+Question 5
+raw.copy() travaille sur une copie sans modifier les donnees originales
+On peut donc executer plusieurs fois la focntion sans modifier les donnees de depart ni obtenir des resultats differents.
