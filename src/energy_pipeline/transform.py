@@ -35,18 +35,45 @@ def clean_consumption(raw: pd.DataFrame) -> pd.DataFrame:
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
     df["priority"] = df["nature"].map(NATURE_PRIORITY).fillna(len(NATURE_PRIORITY))
-    df = df.sort_values(["timestamp", "priority"]).drop_duplicates(
-        "timestamp", keep="first"
-    )
+    df = df.sort_values(["timestamp", "priority"]).drop_duplicates("timestamp", keep="first")
 
     df = df.rename(columns=CONSUMPTION_RENAME)
 
     hourly = (
         df.set_index("timestamp")[list(CONSUMPTION_RENAME.values())]
         .resample("1h")
-        .mean()
+        .mean()#max avant
         .dropna(subset=["consumption_mw"])
         .reset_index()
     )
 
     return hourly
+
+
+def clean_weather(raw: pd.DataFrame) -> pd.DataFrame:
+    """Return one row per UTC hour with temperature, wind and humidity."""
+
+    df = raw.copy()
+    df["timestamp"] = pd.to_datetime(df["time"], utc=True)
+    df = df.rename(columns=WEATHER_RENAME)
+
+    for column in WEATHER_RENAME.values():
+        df[column] = pd.to_numeric(df[column], errors="coerce")
+
+    df = df.dropna(subset=["temperature_c"])
+    df = df.drop_duplicates("timestamp", keep="first")
+    df = df[["timestamp", "temperature_c", "wind_kmh", "humidity_pct"]]
+    df = df.sort_values("timestamp").reset_index(drop=True)
+
+    return df
+
+
+def build_hourly_table(consumption: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:
+    """Join consumption and weather on the hour. Hours missing on one side are dropped."""
+
+    df = consumption.merge(weather, on="timestamp", how="inner", validate="one_to_one")
+
+    df = df[HOURLY_COLUMNS]
+    df = df.sort_values("timestamp").reset_index(drop=True)
+
+    return df

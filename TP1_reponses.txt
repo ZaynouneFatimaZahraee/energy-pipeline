@@ -36,3 +36,7 @@ donc la methode du notebook est incorrecte
 Question 5
 raw.copy() travaille sur une copie sans modifier les donnees originales
 On peut donc executer plusieurs fois la focntion sans modifier les donnees de depart ni obtenir des resultats differents.
+
+Exercice B
+validate="one_to_one" verifie que chaque timestamp apparait une seule fois dans chaque tableau. 
+Cela evite de creer des doublons lors de la fusion.
