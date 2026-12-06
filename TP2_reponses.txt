@@ -1,0 +1,18 @@
+Reponses tp2
+Question 2
+Les donnees meteorologiques les plus recentes peuvent etre manquantes car elles ne sont pas encore disponibles.
+et la ligne df = df.dropna(subset=["temperature_c"]) permet de supprimer les lignes sans temperature
+
+Question 3
+un intervalle trop étroit risque de rejeter des donnees valides
+un intervalle trop large risque d accepter des donnees incorrectes
+
+Question 4
+ strict = true permet de détecter les colonnes inattendues et de refuser les donnees qui ne respectent pas la structure definie
+
+Question 5 
+Contrairement au csv, le format parquet conserve les types de donnees ainsi que le suseau horaire UTC des dates.
+Il n'est donc pas nécessaire de reconvertir les colonnes apres la lecture du fichier
+
+Question 7
+On conserve la nouvelle ligne car une donnée en temps reel peut avoir ete corrigee ou remplacee par une donnee consolidee ou définitive.

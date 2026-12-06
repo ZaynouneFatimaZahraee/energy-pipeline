@@ -94,3 +94,42 @@ Résultat attendu : 3 passed.
 uv run ruff check
 uv run ruff format
 ```
+## TP2 - Pipeline de données
+
+### Architecture du pipeline
+
+```text
+Ingestion -> Validation -> Transformation -> Validation -> Sauvegarde
+```
+
+### Exécution du pipeline
+
+Avec les données locales (sans connexion Internet) :
+
+```bash
+uv run python -m energy_pipeline.pipeline --source frozen
+```
+
+Avec les données récentes provenant des API :
+
+```bash
+uv run python -m energy_pipeline.pipeline --source api
+```
+
+### Idempotence
+
+Le pipeline peut être exécuté plusieurs fois sans créer de doublons.
+En cas de timestamps identiques, les nouvelles données remplacent
+les anciennes.
+
+### Tests
+
+Pour exécuter les tests :
+
+```bash
+uv run pytest
+```
+
+Les 8 tests vérifient les transformations, le fonctionnement hors
+ligne, l'idempotence, la gestion des chemins contenant des espaces
+et des accents ainsi que la validation des données.

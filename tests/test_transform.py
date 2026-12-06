@@ -36,7 +36,8 @@ def test_clean_consumption_prefers_consolidated():
 
     assert len(result) == 1
     assert result.loc[0, "consumption_mw"] == 3000.0
-    
+
+
 def test_clean_consumption_converts_text_numbers():
     raw = raw_consumption(
         [
