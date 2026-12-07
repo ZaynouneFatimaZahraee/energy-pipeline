@@ -25,3 +25,7 @@ Exercice B
 Le workflow echoue avec le message validation failed, nothing was saved et detecte 960 preblemes de validation
 Les consommations ne respectent pas l intervalle impose de 500 a 4000 MW 
 Aucune nouvelle donnees n est sauvegardee et aucun commit automatique n est cree
+
+Exercice C 
+La premiere commande affiche 6, ce qui correspond a la longueur de la cle API
+La deuxiemee affiche **** a la place de la valeur du secret cat github masque automatiquement le secret dans les logs
