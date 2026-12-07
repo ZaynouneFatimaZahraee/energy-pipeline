@@ -1,0 +1,6 @@
+Question 1 
+la commande uv sync --locked garantit que le serveur utilise les versions des dependanxes definies dans uv.lock sans le modifier automatiquement
+
+Question 2
+les chemins absolus ne fonctionnent que sur la machine locale
+Les dependaces non declarees comme seaborn qui peuevnt etre absentes sur le serveur

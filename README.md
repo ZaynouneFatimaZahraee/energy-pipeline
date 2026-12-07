@@ -133,3 +133,5 @@ uv run pytest
 Les 8 tests vérifient les transformations, le fonctionnement hors
 ligne, l'idempotence, la gestion des chemins contenant des espaces
 et des accents ainsi que la validation des données.
+
+![tests](https://github.com/ZaynouneFatimaZahraee/energy-pipeline/actions/workflows/tests.yml/badge.svg?branch=TP3)
