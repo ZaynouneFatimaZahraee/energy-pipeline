@@ -8,3 +8,15 @@ Les dependaces non declarees comme seaborn qui peuevnt etre absentes sur le serv
 Question 3 
 Les tests automatiques de Github actions ont detecte l erreur avant la fusion dans le machine
 Le test attendait une moyenne de 3500 MW, mais la modification a retourne un max de 4000 MW
+
+Question 4
+Grace a l indempotence du pipeline; les donnees deja presentes sont remplacees sans creer de doublons
+Recuperer les 6 derniers jours permet de prendre en compte les corrections des anciennes donnees et de recuperer les donnees manquantes en cas d echec d une precedente execution
+
+Question 5 
+Cela evite les commits inutiles et permet de garder un historique git propre, qui contient uniquement les veritables modifications des donnees
+
+Question 6
+Les fichiers volumineux augmenten la taille du depot et ralentissent le soperations Git
+Les modifications frequentes des donnees alourdissent rapidement l historique du depot
+Il est donc prreferable d utiliser une base de donnees ou un stockage objet pour ce type de donnees
