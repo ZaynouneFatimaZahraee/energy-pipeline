@@ -134,4 +134,36 @@ Les 8 tests vérifient les transformations, le fonctionnement hors
 ligne, l'idempotence, la gestion des chemins contenant des espaces
 et des accents ainsi que la validation des données.
 
-![tests](https://github.com/ZaynouneFatimaZahraee/energy-pipeline/actions/workflows/tests.yml/badge.svg?branch=TP3)
+![tests](https://github.com/ZaynouneFatimaZahraee/energy-pipeline/actions/workflows/tests.yml/badge.svg)
+
+## TP3 - Automatisation avec GitHub Actions
+
+### Tests automatiques
+
+Le workflow `tests.yml` est exécuté à chaque push et à chaque
+Pull Request.
+
+Il effectue les vérifications suivantes :
+
+- Installation des dépendances avec `uv sync --locked`.
+- Vérification de la qualité du code avec Ruff.
+- Vérification du formatage du code.
+- Exécution des 9 tests avec Pytest.
+
+### Actualisation quotidienne des données
+
+Le workflow `refresh.yml` est exécuté chaque jour à 05h17 UTC.
+
+Il récupère les données des 10 derniers jours depuis les API,
+exécute le pipeline et actualise le fichier
+`data/processed/energy_hourly.parquet`.
+
+Un commit automatique est créé uniquement si les données
+ont changé.
+
+Le workflow peut également être déclenché manuellement.
+
+### Consultation des résultats
+
+Les résultats des workflows et leurs logs sont disponibles
+dans l'onglet Actions du dépôt GitHub.

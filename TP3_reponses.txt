@@ -29,3 +29,6 @@ Aucune nouvelle donnees n est sauvegardee et aucun commit automatique n est cree
 Exercice C 
 La premiere commande affiche 6, ce qui correspond a la longueur de la cle API
 La deuxiemee affiche **** a la place de la valeur du secret cat github masque automatiquement le secret dans les logs
+
+Question 7
+La cle reste compromise car elle est toujours presente dans l historique des commits git meme apres suppression du fichiersLa seule veritable solution est de revoquer l ancienne cle et d en geenrer une nouvelle
