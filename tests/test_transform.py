@@ -1,6 +1,7 @@
 import pandas as pd
 
-from energy_pipeline.transform import clean_consumption
+# from energy_pipeline.transform import clean_consumption
+from energy_pipeline.transform import clean_consumption, clean_weather
 
 
 def raw_consumption(rows):
@@ -48,3 +49,19 @@ def test_clean_consumption_converts_text_numbers():
     result = clean_consumption(raw)
 
     assert result.loc[0, "consumption_mw"] == 3000.0
+
+
+def test_clean_weather_drops_negative_wind():
+    raw = pd.DataFrame(
+        {
+            "time": ["2025-01-01T00:00:00", "2025-01-01T01:00:00"],
+            "temperature_2m": [15.0, 16.0],
+            "wind_speed_10m": [-5.0, 10.0],
+            "relative_humidity_2m": [60.0, 70.0],
+        }
+    )
+
+    result = clean_weather(raw)
+
+    assert len(result) == 1
+    assert result.loc[0, "wind_kmh"] == 10.0
