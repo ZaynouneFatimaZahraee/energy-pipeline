@@ -1,0 +1,10 @@
+Question 1 
+la commande uv sync --locked garantit que le serveur utilise les versions des dependanxes definies dans uv.lock sans le modifier automatiquement
+
+Question 2
+les chemins absolus ne fonctionnent que sur la machine locale
+Les dependaces non declarees comme seaborn qui peuevnt etre absentes sur le serveur
+
+Question 3 
+Les tests automatiques de Github actions ont detecte l erreur avant la fusion dans le machine
+Le test attendait une moyenne de 3500 MW, mais la modification a retourne un max de 4000 MW
