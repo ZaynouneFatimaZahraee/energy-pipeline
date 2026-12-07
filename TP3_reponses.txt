@@ -20,3 +20,8 @@ Question 6
 Les fichiers volumineux augmenten la taille du depot et ralentissent le soperations Git
 Les modifications frequentes des donnees alourdissent rapidement l historique du depot
 Il est donc prreferable d utiliser une base de donnees ou un stockage objet pour ce type de donnees
+
+Exercice B 
+Le workflow echoue avec le message validation failed, nothing was saved et detecte 960 preblemes de validation
+Les consommations ne respectent pas l intervalle impose de 500 a 4000 MW 
+Aucune nouvelle donnees n est sauvegardee et aucun commit automatique n est cree
