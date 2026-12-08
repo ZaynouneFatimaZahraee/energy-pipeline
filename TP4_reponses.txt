@@ -14,3 +14,51 @@ Question A.3
 La 4 eme journee n influenece pas le resultat car sa temperature est de 25 deg.
 La thermosensibilite est calculee uniquement sur les journees dont la temperature moyenne est inferieure a 15 deg.
 
+Question 4
+Utiliser la consommation moyenne du jour comme variable explicative revient a donner directement la reponse au modele 
+Cette information n est pas disponible au moment de la prediction
+Ce qu on appelle Data Leakage ou fuite de donnees
+
+Question 5
+Une separation aleatoire peut placer des journee tres similaires d une meme semaine froide dans le train et le test 
+Le modele est alors evalue sur des situations proches de celles deja rencontrees, ce qui surestime ses performances.
+La separation chronologique permet d evaluer le modele sur des sonnees futures, comme dans une situation reelle.
+
+Question 6
+Calculer le seuil sur toutes les donnees entrainerait une fuite d informations sur les consommations futures du jeu de test.
+Le seuil doit etre calcule uniquement sur les donnees d entrainement afin de garantir une evaluation independante du modele.
+
+Exp avec une période de test de 150 jours:
+La periode du 4 juin 2026 et 21 octobre 2026 contient une seule classe.
+Il est donc impossible d evaluer correcteemnt le classififeur sur les deux classes.
+Une periode de test plus longue, de 365 jours permet de couvrir toutes les saisons et d avoir des journees ordinaires et des journee de forte consommation.
+
+Exercice 7 
+La baseline sert de modele de reference
+Meme si ses resultats sont mauvais F1=0 et AUC=0.5 elle permet de verifier que les autres modeles apportent une reelle amelioration par rapport a une strategie naive
+
+Question 8
+La variable mean_mw_lag1 contribue le plus car la consommation electrique est forcement liee a celle de la veille
+Le probleme est donc relativement facile grace a cette dependance temporelle
+Donc mieux predire les journees de forte consommation sept jours a l avance afin de mieuc anticiper les besoins energetiques
+
+Question 9
+Ces params permettent de conserver la tracabilite des experiences et de connaitre les periodes de donnes utilisees ainisi que le seuil de classification
+Lorsque de nouvelles donnees seront ajoutees ils permettront de reproduire les anciennes experiences et de comparer les performances des modeles en tenant compte des dfferences entre les donnees utilisees
+
+Exercice D 
+Nous avons ajoute Knn classifier avec deux configurations:
+- 3 voisins : F1 = 0.762, AUC = 0.934.
+- 5 voisins : F1 = 0.738, AUC = 0.951.
+Gradient boosting reste le meilleur 
+La version 2 corrspond a un nouveau run , meme si le modele, ses paarms et ses performances sont identiques a ceux de la version 1.
+La parametre algorithme ="brute" a ete utilise pour resoudre un probleme de serialisation de knn avec mlflow
+
+Exercice E
+La matrice de confusion est enregistree dans les artifacts de mlflow sous confusion_matrix.png
+Le meilleur modele obtient:
+Vrai negatifs = 317
+Faux positifs = 1
+Faux negatifs = 10
+Vrais positifs = 37
+Le modele realise 354 bonnes predictions sur 365 mais ne detecte pas 10 journees de forte consommation
