@@ -1,6 +1,10 @@
 
 # Energy Pipeline
 
+
+![tests](https://github.com/ZaynouneFatimaZahraee/energy-pipeline/actions/workflows/tests.yml/badge.svg)
+
+
 Ce projet consiste à nettoyer et à fusionner les données de consommation électrique de la région PACA avec les données météorologiques de Marseille.
 
 ## Sources des données
@@ -51,7 +55,7 @@ print(hourly.shape)
 
 Avec conda, retirer le préfixe `uv run`.
 
-Le tableau final contient 18 190 lignes et 9 colonnes.
+Le tableau initial obtenu avec les données frozen contient 18 190 lignes et 9 colonnes.
 
 ## Colonnes du tableau final
 
@@ -134,8 +138,6 @@ Les 8 tests vérifient les transformations, le fonctionnement hors
 ligne, l'idempotence, la gestion des chemins contenant des espaces
 et des accents ainsi que la validation des données.
 
-![tests](https://github.com/ZaynouneFatimaZahraee/energy-pipeline/actions/workflows/tests.yml/badge.svg)
-
 ## TP3 - Automatisation avec GitHub Actions
 
 ### Tests automatiques
@@ -167,3 +169,22 @@ Le workflow peut également être déclenché manuellement.
 
 Les résultats des workflows et leurs logs sont disponibles
 dans l'onglet Actions du dépôt GitHub.
+
+## TP4 – KPIs, Machine Learning et MLflow
+
+- Calcul des KPIs de consommation énergétique.
+- Classification des journées de forte consommation avec 5 familles de modèles.
+- Clustering des profils journaliers avec K-Means et Gaussian Mixture.
+- Suivi des expériences et versionnement des modèles avec MLflow.
+- Génération des matrices de confusion.
+- 18 tests réussis et workflow GitHub Actions validé.
+
+### Résultats
+
+- Classification : Gradient Boosting (F1 = 0.871).
+- Clustering : K-Means avec k=2 (Silhouette = 0.408).
+
+Les réponses sont disponibles dans `TP4_reponses.txt`
+et les captures MLflow dans `reports/`.
+
+**Statut : TP4 terminé.**
