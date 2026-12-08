@@ -62,3 +62,43 @@ Faux positifs = 1
 Faux negatifs = 10
 Vrais positifs = 37
 Le modele realise 354 bonnes predictions sur 365 mais ne detecte pas 10 journees de forte consommation
+
+Question 10
+Silhouette : mesure la cohesion et la separation des clusters, elle doit etre elevee.
+Davies-Bouldin : mesure la similarite entre les clusters, doit etre faible
+Stability : mesure la stabilite des groupes entre plusieurs initialisations, doit etre elevee
+Smallest : indique la taille du plus petit cluster, doit etre suffisamment grande pour eviter les clusters contenant trop de journees
+
+Question 11 
+Une stabilite de 0.4 indique que les groupes changent fortement selon l initialisation de k-means
+Meme avec une bonne silhouette, les resultats ne sont pas suffisamment reproductibles et fiables pour etre utilises dan un rapport.
+
+Question 12
+Le meilleur score statistique ne correspond pas necessairement au regroupement le plus utile pour le metier
+Un nombre de clusters plus eleve peut permettre d identifier des profils de consommation plus precis, meme avec un score de silhouette inferieure
+La decision finale doit etre prise par l expert metier, en collaboration avec le data scientist, selon les besoins et l interpretabilite des groupes.
+
+Exercice F k=2
+Cluster 0 (411 journees) profil hivernal a double pic vers midi et 19h
+Cluster 1 (352 journees) profil estival a pic diurne, prinicpalement vers 13h
+Le croisement avec les mois montre une separation saisonniere nette.
+Le croisement semaine/week-end montre des proportions similaires dans les deux clusters
+Le clustering avec k=2 distingue donc principalement les profils saisonniers de consommation
+
+Exercice F k=4
+Cluster 0 (264 journées) : profil hivernal.
+Cluster 1 (188 journées) : profil estival.
+Cluster 2 (118 journées) : profil de week-end.
+Cluster 3 (193 journées) : profil de semaine en mi-saison.
+
+Le cluster 2 contient 90.7 % de week-ends, tandis que le cluster 3 contient 98.4 % de jours de semaine.
+Le modele k=2 a les meilleurs scores statistiques
+Mais k=4 est lus interessant pour un operater du reseau electrique, car il distingue les saisons ainsi que les jours de la semaines et les week-ends
+Nous privilegions donc k=4 pour son utilite metier meme si son score silhouette est inferieur
+
+Exercice G 
+Nous avons ajoute GaussianMixture avec 5 configs (k=2 a k=6)
+Le parametre model permet de distinguer les deux algos dans mlflow
+K-means avec k=2 reste le meilleur modele avec une silhouette de 0.408 contre 0.382 pour le meilleur GaussianMixture.
+Un algo sans predict() ne permet pas d affecter directement une nouvelle journee a un cluster sans reentrainement ou methode supplementaire
+GaussianMixture a ete choisi car il possede une methode predict() comme k-means
