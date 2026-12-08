@@ -1,0 +1,16 @@
+Question 1
+En juillet, une journée UTC se termine a 2h du matin en heure francaise.
+Sans conversion vers Europe/Paris, les consommations seraient mal regroupées par jour et les heures de pic seraient decalees de deux heures.
+
+Question 2
+L energie totale energ_gwh serait fortement sous estimee car elle depend de la somme des consommations horaires.
+La consommation moyenne mean_mw serait moins affectee si les heures disponibles sont representatives de la journee.
+
+Question 3
+Cet indicateur ne represente pas la part reelle d electricite renouvelable consommee dans la region, car la region peut importer et exporter de l electricite.
+Cette limite doit etre precisee directement sous le KPI dans le dashboard afin que l utilisateur puisse interpreter correctement l indicataur.
+
+Question A.3 
+La 4 eme journee n influenece pas le resultat car sa temperature est de 25 deg.
+La thermosensibilite est calculee uniquement sur les journees dont la temperature moyenne est inferieure a 15 deg.
+
