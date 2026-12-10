@@ -1,0 +1,21 @@
+Question 1
+Les 3 elements a examiner :
+Les dates d entrainement et de test pour verifier si le modele est obsolete
+Le seuil de consommation si il est toujours pertinent
+Et pour les metriques comparre les performances initiales aux performances actuelles
+
+Question 2 
+Le chargement du fichier .joblib est acceptable car il provient de notre propre pipeline d'entrainement, qui est fiable comme source
+Un fichier provenant d une source inconnue peut etre dangereux, car son chargement peut executer du code malveillant
+
+Question 3
+Sans ttl=3600 les anciennes donnees pourraient rester dans le cache meme apres le rafraichissement quotidien
+Le ttl permet de renouveler le cache apres une heure
+
+Question 4
+La separation permet de tester les fonctions metier independamment de streamlit et de reutiliser ces fonctions avec une autre interface sans reecrire les traitements
+
+Question 5
+Le code, les données parquet et les modeles exportes proviennent du depot github 
+Les dependances sont installees par uv a partir des fichiers pyproject.toml et uv.lock
+La base mlflow locale n est pas necessaire pour lancer l application

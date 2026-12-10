@@ -170,7 +170,7 @@ Le workflow peut également être déclenché manuellement.
 Les résultats des workflows et leurs logs sont disponibles
 dans l'onglet Actions du dépôt GitHub.
 
-## TP4 – KPIs, Machine Learning et MLflow
+## TP4 
 
 - Calcul des KPIs de consommation énergétique.
 - Classification des journées de forte consommation avec 5 familles de modèles.
@@ -187,4 +187,46 @@ dans l'onglet Actions du dépôt GitHub.
 Les réponses sont disponibles dans `TP4_reponses.txt`
 et les captures MLflow dans `reports/`.
 
-**Statut : TP4 terminé.**
+## TP5 - Application Streamlit
+
+L'application permet de consulter les résultats du pipeline
+à travers quatre onglets :
+
+- Indicators : visualisation des cinq KPI énergétiques et des graphiques.
+- High-demand day : prédiction individuelle et par lot CSV,
+  avec un seuil de décision interactif.
+- Types of day : visualisation des profils hivernal et estival.
+- Monitoring : suivi de la fraîcheur et de la complétude des données.
+
+### Lancement de l'application
+
+```bash
+uv sync --locked
+uv run streamlit run app/streamlit_app.py
+```
+
+L'application est accessible sur http://localhost:8501.
+
+### Export des modèles
+
+```bash
+uv run python -m energy_pipeline.export_models
+```
+
+Les modèles et leurs model cards sont disponibles dans le dossier
+`models/`, respectivement aux formats `.joblib` et `.json`.
+
+L'application fonctionne sans réentraînement et sans accès
+à la base MLflow locale.
+
+### Tests et reproductibilité
+
+- Ajout d'un smoke test vérifiant le démarrage de l'application.
+- 19 tests réussis avec Pytest.
+- Aucune erreur avec Ruff.
+- Lancement réussi depuis un nouveau clone du dépôt.
+- Rafraîchissement des données vérifié : passage de 18 430
+  à 18 454 lignes, sans heure manquante sur les 30 derniers jours.
+
+Les réponses aux questions sont disponibles dans `TP5_reponses.txt`.
+
