@@ -15,3 +15,7 @@ Le ttl permet de renouveler le cache apres une heure
 Question 4
 La separation permet de tester les fonctions metier independamment de streamlit et de reutiliser ces fonctions avec une autre interface sans reecrire les traitements
 
+Question 5
+Le code, les données parquet et les modeles exportes proviennent du depot github 
+Les dependances sont installees par uv a partir des fichiers pyproject.toml et uv.lock
+La base mlflow locale n est pas necessaire pour lancer l application
