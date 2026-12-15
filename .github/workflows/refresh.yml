@@ -2,10 +2,9 @@ name: refresh data
 
 on:
   schedule:
-    - cron: "17 5 * * *"   # every day at 05:17 UTC (avoid minute 0: the busiest moment)
-  workflow_dispatch:        # adds a "Run workflow" button on GitHub
+    - cron: "17 5 * * *"
+  workflow_dispatch:
 
-# This workflow commits the refreshed table, so it needs the right to write to the repository.
 permissions:
   contents: write
 
@@ -22,7 +21,7 @@ jobs:
       - name: Install Python and the project, exactly as locked
         run: uv sync --locked
 
-            - name: Run the pipeline on the last 10 days
+      - name: Run the pipeline on the last 10 days
         run: uv run python -m energy_pipeline.pipeline --source api --days 10
 
       - name: Monitor the data (fails the run if the data is stale or incomplete)
@@ -35,3 +34,16 @@ jobs:
           name: monitoring-report
           path: reports/monitoring.html
           retention-days: 14
+
+      - name: Commit the table and the monitoring summary, if they changed
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/energy_hourly.parquet reports/monitoring.json
+          if git diff --cached --quiet; then
+            echo "No new data."
+          else
+            git commit -m "Refresh data $(date -u +%F)"
+            git push
+          fi
