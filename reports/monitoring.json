@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T21:38:13+00:00",
+  "generated_at": "2026-12-15T22:10:14+00:00",
   "rows": 18574,
   "freshness": {
     "last_timestamp": "2026-12-14T23:00:00+00:00",
-    "age_hours": 22.6,
+    "age_hours": 23.2,
     "ok": true
   },
   "completeness": {
@@ -45,6 +45,20 @@
       "score": 0.0903,
       "threshold": 0.1,
       "drifted": false
+    }
+  },
+  "classifier": {
+    "precision": 0.4286,
+    "recall": 0.75
+  },
+  "clustering": {
+    "reference": {
+      "0": 0.931,
+      "1": 0.069
+    },
+    "current": {
+      "0": 0.8966,
+      "1": 0.1034
     }
   }
 }

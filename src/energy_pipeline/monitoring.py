@@ -11,11 +11,15 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import joblib
 import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset, DataSummaryPreset
+from sklearn.metrics import precision_score, recall_score
 
 from energy_pipeline.config import PROJECT_ROOT, load_config
+from energy_pipeline.features import CLASSIFIER_FEATURES, build_daily_features, daily_profiles
+from energy_pipeline.kpis import daily_summary
 from energy_pipeline.pipeline import OUTPUT_NAME
 
 logger = logging.getLogger("energy_pipeline")
@@ -97,6 +101,57 @@ def drift_report(reference: pd.DataFrame, current: pd.DataFrame, html_path: Path
     return drifted
 
 
+def classifier_monitoring(hourly: pd.DataFrame) -> dict:
+    model = joblib.load(PROJECT_ROOT / "models/high-demand-classifier.joblib")
+
+    card = json.loads(
+        (PROJECT_ROOT / "models/high-demand-classifier.json").read_text(encoding="utf-8")
+    )
+
+    threshold = float(card["params"]["threshold_mw"])
+
+    daily = daily_summary(hourly)
+    features = build_daily_features(daily)
+
+    end = pd.Timestamp(features["date"].max())
+    start = end - pd.Timedelta(days=CURRENT_DAYS)
+
+    recent = features[pd.to_datetime(features["date"]) > start]
+
+    y_true = (recent["mean_mw"] > threshold).astype(int)
+    y_pred = model.predict(recent[CLASSIFIER_FEATURES])
+
+    return {
+        "precision": round(float(precision_score(y_true, y_pred, zero_division=0)), 4),
+        "recall": round(float(recall_score(y_true, y_pred, zero_division=0)), 4),
+    }
+
+
+def clustering_monitoring(reference: pd.DataFrame, current: pd.DataFrame) -> dict:
+    """Compare cluster shares between the reference and current periods."""
+    model = joblib.load(PROJECT_ROOT / "models/daily-profile-clusters.joblib")
+
+    card = json.loads(
+        (PROJECT_ROOT / "models/daily-profile-clusters.json").read_text(encoding="utf-8")
+    )
+
+    n_clusters = int(card["params"]["n_clusters"])
+
+    result = {}
+
+    for period, data in [("reference", reference), ("current", current)]:
+        profiles = daily_profiles(data)
+        labels = pd.Series(model.predict(profiles))
+
+        shares = labels.value_counts(normalize=True)
+
+        result[period] = {
+            str(cluster): round(float(shares.get(cluster, 0.0)), 4) for cluster in range(n_clusters)
+        }
+
+    return result
+
+
 def run(reports_dir: Path = REPORTS_DIR, now: datetime | None = None) -> dict:
     """Compute every check, write reports/monitoring.html and reports/monitoring.json."""
     hourly = pd.read_parquet(load_config().data_dir / "processed" / OUTPUT_NAME)
@@ -109,6 +164,8 @@ def run(reports_dir: Path = REPORTS_DIR, now: datetime | None = None) -> dict:
         "reference_period": [str(reference["timestamp"].min()), str(reference["timestamp"].max())],
         "current_period": [str(current["timestamp"].min()), str(current["timestamp"].max())],
         "drift": drift_report(reference, current, reports_dir / "monitoring.html"),
+        "classifier": classifier_monitoring(hourly),
+        "clustering": clustering_monitoring(reference, current),
     }
     (reports_dir / "monitoring.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary

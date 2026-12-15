@@ -25,3 +25,22 @@ Apres avoir supprime trois jours de donnees au milieu des 30 derniers jours, le 
 Ce taux depasse le seuile autorise de 2%, ce qui declenche une alerte bloquante
 Le controle de fraicheur seul ne suffit pas, car il verifie uniquement la date de la derniere observation et ne detecte pas les donnees manquantes au milieu de la periode
 
+Question 5
+Sans if: always(), les deux dernieres etapes ne seraient pas executees si le controle de monitoring echoue
+Le rapport HTML ne serait pas disponible dans les artifacts et les donnees actualisees ainsi que le resume JSON ne seraient pas enregistres dans le depot
+Nous perdions donc les informations necessaires pour analyser la cause de l echec
+
+Question 6
+Par defaut le proprietaire du workflow recoit la notification d echec, mais les autres ne sont pas necessairement informes
+Pour que toute l equipe le soit on configure les notifs vers un email commun ou canal partage
+
+Exo C
+Sur les 30 derniers jours, la precision du classifieur est 42,86% et le rappel est 75%, contre respectivement 97,37% et 78,72% dans la model card 
+La precision a fortement diminue, ce qui indique que le modele produit davantage de fausses alertes
+Le rappel reste relativement proche de sa valeur initiale
+Cette baisse justifie une surveillance des perfermances du modele avant d envisager un eventuel reentrainement
+
+Exo d
+La proportion du cluster 0 est passee de 93,10% a 89,66% tandis que cette du cluster 1 est passee de 6,9% a 10,34%
+On observe une legere evolution de la repartition des clusters, mais le profil hivernal reste largement majoritaire sur les deux periodes
+Ces resultats ne montrent pas de changement important dans la repartition des profils journaliers

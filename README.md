@@ -230,3 +230,53 @@ L'application fonctionne sans réentraînement et sans accès
 
 Les réponses aux questions sont disponibles dans `TP5_reponses.txt`.
 
+## TP6 Monitoring
+
+Le module de monitoring permet de surveiller la qualité des données
+et les performances des modèles.
+
+### Surveillance des données
+
+- **Fraîcheur :** la dernière observation ne doit pas dater de plus
+  de 72 heures.
+- **Complétude :** le taux d'heures manquantes sur les 30 derniers
+  jours ne doit pas dépasser 2 %.
+- **Dérive des données (Data Drift) :** comparaison des 30 derniers
+  jours avec la même période de l'année précédente, en utilisant
+  la distance de Wasserstein avec un seuil de 0,1.
+
+### Surveillance des modèles
+
+- **Classification :** calcul de la précision et du rappel sur les
+  30 derniers jours et comparaison avec la Model Card.
+- **Clustering :** comparaison des proportions de chaque cluster
+  entre la période actuelle et la période de référence.
+
+### Exécution locale
+
+Pour lancer le monitoring :
+
+```bash
+uv run python -m energy_pipeline.monitoring
+```
+
+Deux rapports sont générés :
+
+- `reports/monitoring.html` : rapport détaillé généré avec Evidently.
+- `reports/monitoring.json` : résumé des résultats du monitoring,
+  utilisé par l'application Streamlit.
+
+### Automatisation avec GitHub Actions
+
+Le monitoring est exécuté automatiquement lors de l'actualisation
+quotidienne des données.
+
+Un workflow rouge indique un échec, notamment lorsque les données
+sont trop anciennes ou incomplètes.
+
+La dérive des données est signalée, mais ne bloque pas le workflow.
+
+Le rapport HTML est conservé pendant 14 jours dans les Artifacts
+de GitHub Actions. Le rapport JSON est enregistré dans le dépôt,
+même en cas d'échec du contrôle de monitoring.
+
