@@ -1,0 +1,27 @@
+Question 1 
+Une comparaison avec les 30 jours precedents detecterait regulierement une derive en autonome a cause des changements saisonniers de temperature et de consommation electrique.
+Une comparaison avec tout l historique melangerait les differentes saisons et pourrait signaler les derives normales
+Comparer les memes periodes a un an d intervalle permet de limiter l effet de la saisonnalite et de mieux identifier les veritables changements de distribution
+
+Question 2
+La temperature moyenne est passee de 9,79 C a 10,9 C, soit une augmentation de 1,11C
+Le pipeline n est pas defaillant : les controles de fraicheur et de completude sont valides
+La derive peut correspondre a un changement reel des conditions meteorologiques
+Le modele entraine l annee precedente n est pas necessaireemnt devenu invalide il faut evaluer ses performances sur les donnees recentes pour determiner si un reentrainement est necessaire.
+
+Question 3 
+Les donnees anciennes ou incimpletes sont bloquantes, car elles peuevent produire des resultats incorrectes ou obsoletes
+Le data drift n est pas bloquant, car il peut corrrspondre a une evolutuion naturelle des donnees et ne signifie pas necessairement que le pipeline ou le modele est defaillant
+Il pourrait devenir bloquant si la derive depasse un seuil critique defini et valide, notamment quand elle entraine une degradation importante des performances du modele
+
+Question 4
+Sans le parametre method= DRIFT_METHOD, evidently utilise un seuil de 0,5
+La condition value > threshold est correcte pour la distance de wasserstein, car une grande distance indique une derive
+En revanche, pour une p value une derive est detectee lorsque la valeur est inferieure au seuil
+Cette condition donne donc des resultats incorrects lorsque la methode changementIl est donc necessaire de fixer explicitement la methode de wasserstein
+
+Exo B 
+Apres avoir supprime trois jours de donnees au milieu des 30 derniers jours, le controle de fraicheur reste valide, mais le controle de completude detecte 72 heures manquantes sur 720 soit 10%
+Ce taux depasse le seuile autorise de 2%, ce qui declenche une alerte bloquante
+Le controle de fraicheur seul ne suffit pas, car il verifie uniquement la date de la derniere observation et ne detecte pas les donnees manquantes au milieu de la periode
+
