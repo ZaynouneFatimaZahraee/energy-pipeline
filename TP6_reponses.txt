@@ -1,0 +1,46 @@
+Question 1 
+Une comparaison avec les 30 jours precedents detecterait regulierement une derive en autonome a cause des changements saisonniers de temperature et de consommation electrique.
+Une comparaison avec tout l historique melangerait les differentes saisons et pourrait signaler les derives normales
+Comparer les memes periodes a un an d intervalle permet de limiter l effet de la saisonnalite et de mieux identifier les veritables changements de distribution
+
+Question 2
+La temperature moyenne est passee de 9,79 C a 10,9 C, soit une augmentation de 1,11C
+Le pipeline n est pas defaillant : les controles de fraicheur et de completude sont valides
+La derive peut correspondre a un changement reel des conditions meteorologiques
+Le modele entraine l annee precedente n est pas necessaireemnt devenu invalide il faut evaluer ses performances sur les donnees recentes pour determiner si un reentrainement est necessaire.
+
+Question 3 
+Les donnees anciennes ou incimpletes sont bloquantes, car elles peuevent produire des resultats incorrectes ou obsoletes
+Le data drift n est pas bloquant, car il peut corrrspondre a une evolutuion naturelle des donnees et ne signifie pas necessairement que le pipeline ou le modele est defaillant
+Il pourrait devenir bloquant si la derive depasse un seuil critique defini et valide, notamment quand elle entraine une degradation importante des performances du modele
+
+Question 4
+Sans le parametre method= DRIFT_METHOD, evidently utilise un seuil de 0,5
+La condition value > threshold est correcte pour la distance de wasserstein, car une grande distance indique une derive
+En revanche, pour une p value une derive est detectee lorsque la valeur est inferieure au seuil
+Cette condition donne donc des resultats incorrects lorsque la methode changementIl est donc necessaire de fixer explicitement la methode de wasserstein
+
+Exo B 
+Apres avoir supprime trois jours de donnees au milieu des 30 derniers jours, le controle de fraicheur reste valide, mais le controle de completude detecte 72 heures manquantes sur 720 soit 10%
+Ce taux depasse le seuile autorise de 2%, ce qui declenche une alerte bloquante
+Le controle de fraicheur seul ne suffit pas, car il verifie uniquement la date de la derniere observation et ne detecte pas les donnees manquantes au milieu de la periode
+
+Question 5
+Sans if: always(), les deux dernieres etapes ne seraient pas executees si le controle de monitoring echoue
+Le rapport HTML ne serait pas disponible dans les artifacts et les donnees actualisees ainsi que le resume JSON ne seraient pas enregistres dans le depot
+Nous perdions donc les informations necessaires pour analyser la cause de l echec
+
+Question 6
+Par defaut le proprietaire du workflow recoit la notification d echec, mais les autres ne sont pas necessairement informes
+Pour que toute l equipe le soit on configure les notifs vers un email commun ou canal partage
+
+Exo C
+Sur les 30 derniers jours, la precision du classifieur est 42,86% et le rappel est 75%, contre respectivement 97,37% et 78,72% dans la model card 
+La precision a fortement diminue, ce qui indique que le modele produit davantage de fausses alertes
+Le rappel reste relativement proche de sa valeur initiale
+Cette baisse justifie une surveillance des perfermances du modele avant d envisager un eventuel reentrainement
+
+Exo d
+La proportion du cluster 0 est passee de 93,10% a 89,66% tandis que cette du cluster 1 est passee de 6,9% a 10,34%
+On observe une legere evolution de la repartition des clusters, mais le profil hivernal reste largement majoritaire sur les deux periodes
+Ces resultats ne montrent pas de changement important dans la repartition des profils journaliers
