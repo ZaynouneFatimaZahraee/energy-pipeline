@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T01:06:15+00:00",
-  "rows": 18574,
+  "generated_at": "2026-12-16T15:56:39+00:00",
+  "rows": 18598,
   "freshness": {
-    "last_timestamp": "2026-12-14T23:00:00+00:00",
-    "age_hours": 26.1,
+    "last_timestamp": "2026-12-15T23:00:00+00:00",
+    "age_hours": 16.9,
     "ok": true
   },
   "completeness": {
@@ -13,48 +13,48 @@
     "ok": true
   },
   "reference_period": [
-    "2025-11-15 00:00:00+00:00",
-    "2025-12-14 23:00:00+00:00"
+    "2025-11-16 00:00:00+00:00",
+    "2025-12-15 23:00:00+00:00"
   ],
   "current_period": [
-    "2026-11-15 00:00:00+00:00",
-    "2026-12-14 23:00:00+00:00"
+    "2026-11-16 00:00:00+00:00",
+    "2026-12-15 23:00:00+00:00"
   ],
   "drift": {
     "consumption_mw": {
-      "score": 0.4203,
+      "score": 0.4464,
       "threshold": 0.1,
       "drifted": true
     },
     "temperature_c": {
-      "score": 0.3536,
+      "score": 0.3936,
       "threshold": 0.1,
       "drifted": true
     },
     "wind_kmh": {
-      "score": 0.1774,
+      "score": 0.1791,
       "threshold": 0.1,
       "drifted": true
     },
     "humidity_pct": {
-      "score": 0.1704,
+      "score": 0.1442,
       "threshold": 0.1,
       "drifted": true
     },
     "solar_mw": {
-      "score": 0.0903,
+      "score": 0.1104,
       "threshold": 0.1,
-      "drifted": false
+      "drifted": true
     }
   },
   "classifier": {
-    "precision": 0.4286,
+    "precision": 0.5,
     "recall": 0.75
   },
   "clustering": {
     "reference": {
-      "0": 0.931,
-      "1": 0.069
+      "0": 0.9655,
+      "1": 0.0345
     },
     "current": {
       "0": 0.8966,
